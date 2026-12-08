@@ -6,8 +6,16 @@
     <description>地址内容查看器</description>
     <language>zh-CN</language>
     <generator>JioooBasement site_builder.py</generator>
-    <lastBuildDate>Sat, 28 Nov 2026 06:18:55 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 05:39:51 GMT</lastBuildDate>
     <atom:link href="https://jiooobasement.generaltechstudio.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>在初雪降下，摇滚夜举办，终电团聚的日子里</title>
+      <link>https://jiooobasement.generaltechstudio.com/sector-01/31.%E5%9C%A8%E5%88%9D%E9%9B%AA%EF%BC%8C%E6%91%87%E6%BB%9A%E5%A4%9C%EF%BC%8C%E7%BB%88%E7%94%B5%E5%9B%A2%E8%81%9A%E7%9A%84%E6%97%A5%E5%AD%90%E9%87%8C.html</link>
+      <guid isPermaLink="true">https://jiooobasement.generaltechstudio.com/sector-01/31.%E5%9C%A8%E5%88%9D%E9%9B%AA%EF%BC%8C%E6%91%87%E6%BB%9A%E5%A4%9C%EF%BC%8C%E7%BB%88%E7%94%B5%E5%9B%A2%E8%81%9A%E7%9A%84%E6%97%A5%E5%AD%90%E9%87%8C.html</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0800</pubDate>
+      <description>我无限地幸福着</description>
+      <category>sector-01</category>
+    </item>
     <item>
       <title>在走在夜路上会变成白雾的日子里</title>
       <link>https://jiooobasement.generaltechstudio.com/sector-01/28.%E5%9C%A8%E8%B5%B0%E5%9C%A8%E5%A4%9C%E8%B7%AF%E4%B8%8A%E4%BC%9A%E5%8F%98%E6%88%90%E7%99%BD%E9%9B%BE%E7%9A%84%E6%97%A5%E5%AD%90%E9%87%8C.html</link>
@@ -238,14 +246,6 @@
       <guid isPermaLink="true">https://jiooobasement.generaltechstudio.com/sector-01/5.%E6%BC%94%E5%87%BA%EF%BC%8C%E5%A4%A7%E9%85%92%EF%BC%8C%E5%92%8C%E4%B9%90%E9%98%9F%E5%AE%B6%E4%BA%BA%E4%BB%AC.html</guid>
       <pubDate>Sun, 23 Nov 2025 12:00:00 +0800</pubDate>
       <description>醉酒与开心与醒来</description>
-      <category>sector-01</category>
-    </item>
-    <item>
-      <title>平淡一周</title>
-      <link>https://jiooobasement.generaltechstudio.com/sector-01/4.%E5%B9%B3%E6%B7%A1%E4%B8%80%E5%91%A8.html</link>
-      <guid isPermaLink="true">https://jiooobasement.generaltechstudio.com/sector-01/4.%E5%B9%B3%E6%B7%A1%E4%B8%80%E5%91%A8.html</guid>
-      <pubDate>Sun, 16 Nov 2025 12:00:00 +0800</pubDate>
-      <description>我控制我的死亡</description>
       <category>sector-01</category>
     </item>
   </channel>
