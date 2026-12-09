@@ -171,6 +171,74 @@ select:disabled {
     line-height: 1.4;
 }
 
+/* 文章中的迁移标记：独立文章和首页阅读舱共用。 */
+.relocation-notice {
+    display: grid;
+    grid-template-columns: max-content 1.5em minmax(0, 1fr);
+    align-items: center;
+    gap: 0.15em 0.75em;
+    margin: 1em 0 1.5em;
+    padding: 0.65em 0 0.65em 0.9em;
+    border-left: 2px solid var(--primary-accent);
+    font-family: var(--font-mono);
+    line-height: 1.5;
+}
+
+.relocation-notice > .relocation-status {
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--primary-accent);
+    font-size: 0.85em;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.relocation-status > small {
+    color: var(--text-dark-muted);
+    font-size: 0.75em;
+    letter-spacing: 0.16em;
+}
+
+.relocation-notice > .relocation-separator {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.13em;
+    color: var(--text-muted);
+    font-family: var(--font-serif);
+    font-size: 1.4em;
+    line-height: 1;
+}
+
+.relocation-separator::before,
+.relocation-separator::after {
+    content: "";
+    flex: 1;
+    width: 1px;
+    background-color: var(--outline-variant);
+}
+
+.relocation-notice > .relocation-location {
+    margin: 0;
+    color: var(--text-dark-muted);
+    font-size: 0.75em;
+    overflow-wrap: anywhere;
+}
+
+.relocation-notice > .relocation-link {
+    justify-self: start;
+    max-width: 100%;
+    margin: 0;
+    font-size: 0.88em;
+    overflow-wrap: anywhere;
+}
+
 blockquote {
     border-left-color: var(--accent-warm);
     background: var(--surface-1);

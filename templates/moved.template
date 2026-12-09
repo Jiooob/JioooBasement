@@ -1,0 +1,10 @@
+<aside class="relocation-notice">
+        <span class="relocation-status">已搬离</span>
+        <span class="relocation-separator" aria-hidden="true">至</span>
+        <p class="relocation-location">扇区</p>
+        <a class="relocation-link"
+            href="../sector-0X/XXX.html"
+            data-article-target="sector-0X/XXX.html">
+            《XXXXXX》
+        </a>
+    </aside>
