@@ -34,7 +34,7 @@ SECTOR_TARGET_PATTERN = re.compile(r'^sector-(\d+)-line$')
 CSS_TOKEN_PATTERN = re.compile(r'^[a-z][a-z0-9-]*$')
 OPACITY_TOKEN_PATTERN = re.compile(r'^\d+(?:-\d+)?$')
 HEX_COLOR_PATTERN = re.compile(r'^#[0-9A-Fa-f]{6}$')
-ARTICLE_DOCK_SECTOR_NAMES = {'sector-01', 'sector-02', 'sector-03', 'sector-04', 'sector-05'}
+ARTICLE_DOCK_SECTOR_NAMES = {'sector-01', 'sector-02', 'sector-03', 'sector-04', 'sector-05', 'sector-09'}
 RSS_ATOM_NAMESPACE = 'http://www.w3.org/2005/Atom'
 RSS_CONTENT_NAMESPACE = 'http://purl.org/rss/1.0/modules/content/'
 
