@@ -95,6 +95,15 @@ def get_sector_content_anchor_id(sector):
     return sector['target_id'].replace('-line', '-content-anchor')
 
 
+def calculate_content_bits(body):
+    """Count UTF-8 bytes of body text, excluding markup and non-content nodes."""
+    soup = BeautifulSoup(body, 'html.parser')
+    for element in soup.select('head, script, style, template'):
+        element.decompose()
+    text = re.sub(r'\s+', ' ', soup.get_text()).strip()
+    return len(text.encode('utf-8')) * 8
+
+
 class Page:
     def __init__(self, file_path):
         self.path = file_path
@@ -123,6 +132,8 @@ class Page:
             self.body = ''.join(str(child) for child in soup.body.children)
         else:
             self.body = str(soup)
+
+        self.size_in_bits = calculate_content_bits(self.body)
 
     def render(self, template_content):
         content = template_content.replace('$title$', self.title)
@@ -920,12 +931,6 @@ def build_article_page(file_path, article_template, output_sector_dir):
     with open(output_file_path, 'w', encoding='utf-8') as f:
         f.write(rendered_html)
 
-    try:
-        size_in_bytes = os.path.getsize(output_file_path)
-        page.size_in_bits = size_in_bytes * 8
-    except FileNotFoundError:
-        pass
-
     return page
 
 
@@ -937,7 +942,7 @@ def render_article_card(page, sector_name, file_name):
                         <h2>{page.title}</h2>
                         <p class="date">记录于：{page.date}</p>
                         <p class="summary">{page.summary}</p>
-                        <p class="size">Size: {page.size_in_bits:,} bits</p>
+                        <p class="size" title="正文纯文本的 UTF-8 大小">Size: {page.size_in_bits:,} bits</p>
                     </div>
                 </a>
                 """
