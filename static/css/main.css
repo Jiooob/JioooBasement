@@ -844,6 +844,8 @@ body.homepage-effect::after {
     display: grid;
     grid-template-columns: 1fr;
     gap: 10px;
+    width: 100%;
+    container: sector-navigation / inline-size;
 }
 
 .announcement-panel {
@@ -985,17 +987,18 @@ body.homepage-effect::after {
 }
 
 .page-card .card-content {
-    padding: 12px 0 12px 14px;
+    padding: 12px 16px 12px 14px;
     border-left: 2px solid rgba(var(--primary-accent-rgb), var(--opacity-20));
     border-bottom: 1px solid rgba(var(--outline-variant-rgb), var(--opacity-86));
-    display: flex;
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr) 240px;
     align-items: center;
     gap: 18px;
-    flex-wrap: wrap;
 }
 
 .page-card .card-content > * {
     min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .page-card h2 {
@@ -1005,7 +1008,6 @@ body.homepage-effect::after {
 }
 
 .page-card h2:first-child {
-    flex: 0 0 170px;
     font-size: 0.85rem;
     color: var(--primary-accent);
     letter-spacing: 0.12em;
@@ -1013,18 +1015,39 @@ body.homepage-effect::after {
 }
 
 .page-card h2:nth-of-type(2) {
-    flex: 1 1 240px;
     font-size: 1.45rem;
     color: var(--text-bright);
     margin-bottom: 0;
 }
 
 .page-card p {
-    flex: 0 1 240px;
     font-size: 0.95rem;
     color: var(--text-secondary);
     margin: 0;
     text-align: right;
+}
+
+/* 按卡片可用宽度换排，说明始终跟随标题，避免落到编号下方。 */
+@container sector-navigation (max-width: 720px) {
+    .page-card .card-content {
+        grid-template-columns: 170px minmax(0, 1fr);
+        gap: 4px 18px;
+    }
+
+    .page-card p {
+        grid-column: 2;
+        text-align: left;
+    }
+}
+
+@container sector-navigation (max-width: 460px) {
+    .page-card .card-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-card p {
+        grid-column: 1;
+    }
 }
 
 .right-panel {
