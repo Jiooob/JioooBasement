@@ -134,38 +134,38 @@
   ],
   "announcements": [
     {
-      "date": "2026-10-15",
-      "text": "更新了扇区01-在洗完澡不再出汗的日子里的内容",
-      "highlight": true,
-      "highlight_level": "trace"
-    },
-    {
       "date": "2026-10-16",
       "text": "更新了顶部图",
       "highlight": true,
-      "highlight_level": "subtle"
+      "highlight_level": "trace"
     },
     {
       "date": "2026-11-08",
       "text": "更新了扇区01-在走在夜路上会变成白雾的日子里的内容",
       "highlight": true,
-      "highlight_level": "soft"
+      "highlight_level": "subtle"
     },
     {
       "date": "2026-12-08",
       "text": "更新了扇区01-在初雪降下，摇滚夜举办，终电团聚的日子里的内容。以及，前三周的内容依旧在回忆和编写。githubpage的部署似乎慢了一些",
       "highlight": true,
-      "highlight_level": "medium"
+      "highlight_level": "soft"
     },
     {
       "date": "2026-12-09",
       "text": "恢复了扬斯克设定集的url供应",
       "highlight": true,
-      "highlight_level": "full"
+      "highlight_level": "medium"
     },
     {
       "date": "2026-12-13",
       "text": "更新了扇区01-在什么都想做但是做不到的日子里的内容",
+      "highlight": true,
+      "highlight_level": "full"
+    },
+    {
+      "date": "2026-12-19",
+      "text": "更新了扇区09-ENGINES的内容，介绍一些发动机",
       "highlight": true,
       "highlight_level": "full"
     }

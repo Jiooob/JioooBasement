@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="blog-title" content="ENGINES">
+  <meta name="blog-date" content="2026-12-20">
+  <meta name="blog-summary" content="工程学">
+</head>
+
+<body>
+
+  <p>
+    上个周末赖床时偶然间在B站刷到一个关于玉米棒发动机的像素风渲染3D科普视频——当然什么是“玉米棒”，以及视频渲染先按下不表——活塞式发动机居然还有如此雍容的形态设计，
+    这给一个发动机运行知识仅仅停留在中学物理课本上半页科普小框介绍的四冲程单缸发动机内容的流口水大学生带来了极大的震撼（感兴趣的可以点击<a href="https://www.youtube.com/@8BitEngineering">这里</a>）。
+    于是感奋激发打开gemini app开始询问各种关于发动机（注：本页内容所提及的“发动机”均指代往复活塞式内燃机）的相关内容，并在各种长达几分钟到几十分钟不等的科普视频里消耗了巨大的赖床时间。<br>
+    可是我不舍得怪罪于我充满好奇心的脑子，并且被身边很厉害也很好看的杂谈专栏激发，我也想写一些介绍我觉得有意思并且很美妙的东西的文章，于是就有了这个。
+  </p>
+
+  <h2>各向动力异性</h2>
+  <p>
+    我们知道，往复活塞式内燃机的气缸中，活塞是沿着内壁延展的方向移动的，而将活塞的直线往复运动变成旋转运动的工作，由一根两端固定在活塞底部与动力轴/曲轴上的连杆完成。
+  </p>
+  <p>
+    嘿，为什么叫做曲轴？下面我会插一张gif来展示一下曲轴的工作方式
+  </p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Stroka.gif" alt="曲柄连杆机构运动转换原理">
+  <p>
+    我们暂且把这张图展示的活塞与连杆（灰色）、气缸（蓝色）、曲轴（连接着连杆的红色方块）以及动力轴体（红色圆柱），称为一个“动力单元”，当然这只是我为了方便讲解现编的名词。
+  </p>
+  <p>
+    可以看到图中两根红色的圆柱在同一根轴线上，沿着这条轴线，常见的发动机内部，以<strong style="font-weight: 900; -webkit-text-stroke: 0.7px;">各种能够让连杆对曲轴出力</strong>的方式分布着多个类似的动力单元。<br>
+    最常见的即为经济实惠并且听到它的名字就能想到外观是什么样的“直列四缸发动机”。<br>值得注意的是，四个曲拐的弯曲平面（就是它们垂直于轴线拐弯所在的平面）都是一致的。
+  </p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/a/ac/Cshaft.gif" alt="直列四缸发动机gif">
+  <p>
+    当然啦，如果仅仅只是看看这样的气缸排列的发动机结构，也太过于无趣了——
+    和我抱有同样想法（可能吧）的工程师们便在百年间用天才般的人类脑子创想出了各种或是被工艺、经济、需求乃至激进的想象力激发而设计出的各类巧妙至极
+    ——尤其是气缸和曲轴的排列方式——
+    的发动机构造：<br>
+    如果把气缸放平呢？如果把气缸盖拆了，让两个活塞头对头撞在一起，让它们之间的冗余空间来当燃烧室呢？如果让曲轴上的几个曲拐所在的平面互相垂直呢？或者更加疯狂地，让活塞围着动力轴旋转呢？<br>
+    由此便出现了可以说是细胞分化般的发动机形态进化史。
+  </p>
+
+  <h2>有一些数学知识需要先了解一下……</h2>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/4StrokeEngine_Ortho_3D.gif" alt="四冲程发动机三维剖面工作原理">
+  <p>
+    emmm，首先要知道，一台四冲程发动机的气缸里，两次点火之间隔着两轮活塞的完整上下运动，即“吸气冲程（下）->压缩冲程（上）->做功冲程（下）->排气冲程（上）”。
+    在了解活塞的上下运动会转换为曲轴的绕轴转动之后，很容易便发现，四个冲程的进行完毕，需要消耗整整两圈即720度的曲轴旋转。
+    并且在理想的四冲程模型中，活塞主要在180°的做功冲程内向曲轴输出机械功，其余冲程则需要依靠发动机已有的转动能量或其他气缸的做功来维持运转。
+    当然，即使是在做功冲程内，瞬时扭矩也在不断变化。
+  </p>
+  <p>
+    于是单缸发动机的缺点很明显：曲轴动力输出不平顺、为了减少转速波动的飞轮增加了转动惯量、传动冲击机械损耗大……
+    当然还有更复杂的 <a href="https://www.youtube.com/watch?v=55XMQaqMhKo">往复惯性力和工程限制</a>，暂且按下不表。<br>
+    虽然如此，作为中小排量内零件最少、摩擦面最少、整机最轻最窄、成本最低的设计分类，单缸发动机依旧应用在摩托和小型发电机中就是了……
+  </p>
+  <p>
+    那么在此之上，在十九世纪末，多缸发动机便应运而生。
+  </p>
+  
+  <h2>多就是好！好就是多！</h2>
+  <p>
+    单缸机在720度内只有一个做工冲程，显然这不够。
+    同时为了平顺瞬时动力输出，多缸机最直接的方法便是把N个气缸的工作周期错开相位，尽量将彼此的做功冲程（180度）相互覆盖铺满整个720度。
+  </p>
+  <p>
+    简单的计算后，3缸点火彼此相距240度，做功未覆盖段60度。<br>
+    4缸点火相距180度，未覆盖段0度，<br>
+    6缸点火相距120度，相邻点火缸动力彼此重合60度，<br>
+    8缸点火相距90度，任意时刻至少两个气缸处于做功行程，彼此覆盖90度。
+  </p>
+  <p>
+    在部分多缸机中，靠着多个等夹角排布的曲拐给气缸分配活塞运动相位差以及点火时机，就实现了点火的可控间隔，（在暂时忽略单个气缸做功冲程瞬时扭矩变化的情况下）终于让动力的分布变得尽量均匀。<br>
+    或者我们也可以故意让曲拐夹角不一，给点火节奏变成“踏踏，踏踏”的马蹄声。
+  </p>
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Straight-twin_engine_with_different_crank_shaft_angles.gif" alt="单缸">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/03/Inline_6_Cylinder_with_firing_order_1-5-3-6-2-4.gif" alt="六缸直列">
+
+  <p>
+    然后我们就会见证热机历史各种超乎想象的科学创想。
+  </p>
+
+  <em>笔记：活塞的位置每360°重复一次，但气缸的工作状态每720°才重复一次</em>
+
+  <h2>星星(Radial)与拳击(Boxer)</h2>
+  <p>
+    常规多缸机是把气缸排成直线或者V形，靠曲轴上多个不同朝向的曲拐给气缸分配相位。那，如果只用一个曲拐，所有气缸围成一圈，它们的活塞连杆都连接着单独一个曲拐呢？恭喜你发明了星形发动机
+  </p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Radial_engine_large.gif" alt="五缸星形发动机主副连杆运动">
+  <p>
+    该类发动机由其活塞像星星光辉一样放射的排布而得名。
+    单排星形机的所有活塞通过主副连杆围着同一个曲拐运转，曲轴每转360度，曲拐就按空间顺序扫过所有气缸一遍。
+    但四冲程循环需要720度，因此星形发动机的点火顺序就变成了“跳跃式”。并且由于均匀点火原则，一圈气缸的数量被设计成奇数（！！！！
+  </p>
+  <p>
+    当然我们得先理解为什么是跳跃式和奇数缸
+  </p>
+
+  <ul>
+      单排星形发动机把 <i>N</i> 个气缸均匀围成一个 360° 的圆盘，相邻两个气缸的物理夹角是：
+      <div style="text-align: center; margin: 12px 0; font-size: 1.05em;">
+        <i>Δα</i> =
+        <span style="display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.2;">
+          <span style="border-bottom: 1px solid currentColor; padding: 0 4px;">360°</span>
+          <span style="padding: 0 4px;"><i>N</i></span>
+        </span>
+      </div>
+      所有活塞围着同一个曲拐运转，曲轴每转过
+      <i>Δα</i> = 360° / <i>N</i>，曲拐就会驱动连杆按圆周顺序（1 → 2 → 3…）依次将活塞推往气缸的上止点。
+      <p>
+        又因为四冲程发动机转两圈（720°）完成一个循环。为了动力输出均匀，相邻两次点火之间的曲轴转角必须等于：
+      </p>
+      <div style="text-align: center; margin: 12px 0; font-size: 1.05em;">
+    <i>Δθ</i> =
+    <span style="display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.2;">
+      <span style="border-bottom: 1px solid currentColor; padding: 0 4px;">720°</span>
+      <span style="padding: 0 4px;"><i>N</i></span>
+    </span>
+    </div>
+    <p>把点火间隔除以气缸夹角：</p>
+    <div style="text-align: center; margin: 12px 0; font-size: 1.05em;">
+      <span style="display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.2;">
+        <span style="border-bottom: 1px solid currentColor; padding: 0 4px;"><i>Δθ</i></span>
+        <span style="padding: 0 4px;"><i>Δα</i></span>
+      </span>
+      =
+      <span style="display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.2;">
+        <span style="border-bottom: 1px solid currentColor; padding: 0 4px;">720° / <i>N</i></span>
+        <span style="padding: 0 4px;">360° / <i>N</i></span>
+      </span>
+      = 2
+    </div>
+  </ul>
+  <p>
+    于是，不管缸数如何，每当需要点燃下一个气缸时，曲拐根据设计原则，必须刚好转过2个气缸的距离。
+    所以从1号缸点火开始，下一个点火的缸号只能是当前缸号+2（这其实是一个步长为2的模除法！！）<br>
+    而且我们还需要让“所有”气缸都能点燃。
+  </p>
+  <p>
+    而满足这个条件：
+    <em>在模N的圆周上以步长2遍历所有元素，当且仅当 gcd(2, <i>N</i>) = 1，也就是N为奇数时成立。</em>
+  </p>
+  <p>
+    无论看多少次还是觉得这给我带来一种意料之外情理之中的淳朴震撼。
+  </p>
+  <p> 
+    不过这个结论是建立在单排且四冲程的星形发动机之上的。
+    具有14缸或18缸的偶数星形航空发动机，只是把几排奇数缸星形机串成了烤串，比如14缸是双排7缸，18缸是双排9缸。<br>
+    而“玉米棒”（<a href="https://www.youtube.com/watch?v=jbOXv2BW4PU">普惠R-4360</a> ）的四排7缸气缸组则沿圆周方向错开，形成类似螺旋玉米棒的排列，以改善后排气缸的散热。<br>
+    一战之前还出现了让气缸连着螺旋桨一起绕着固定于机身的曲轴旋转这类增加散热的设计（转缸发动机下图）。<br>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Rotary_engine_3D_animation.gif" alt="转缸发动机围绕固定曲轴旋转">
+    至于二冲程的星形机，气缸们转360度就走完一个做功循环。此时点火步长等于1的它们就不受奇数缸的限制了。（二冲程发动机我们之后再说吧。（希望我还记得））
+  </p>
+  <p>
+    当然星形发动机一看不是为汽车准备的，圆形排布不管怎么样都塞不进发动机舱吧？（其实是<a href="https://www.museoauto.com/en/collection/monaco-trossi/?utm_source=chatgpt.com">可以的！</a>）
+  </p>
+  <p>
+    而引擎舱的宠儿——直列和V形发动机——固然合适，但如果不想让重心抬得太高，
+    还可以把这些“动力单元”再压扁一些——
+    把两排气缸夹角放平拉到180度，分列在曲轴两侧，对侧活塞的同步运动左右来回形态赋予了它“Boxer”的名字。
+    这就是“星星与拳击”中的另一位，“水平对置发动机”。
+  </p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Box.gif" alt="水平对置发动机运动原理">
+  <p>
+    不过有一个经常被混为一谈的细节：并不是只要两排气缸呈180度平铺在曲轴两侧的空间分布设计都能叫拳击手。
+    如果对面两个活塞共用同一个曲拐，曲轴转动时左右两侧的活塞都同时向左或向右，整体只是在左右平移。这种结构一般只能归类为180度V型发动机。<br>  
+    真正的Boxer实际上是左右两个活塞各自占用独立的曲拐，曲拐相位差正好180度。
+    这样它们就会同时往中间的曲轴缩回来，又同时往外侧推过去。这才是“面对面同时出拳的boxer”
+  </p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/V-engine_and_boxer.gif" alt="180度V型发动机与水平对置发动机的区别">
+  <p>
+    好处是运动方向始终相反的对侧活塞在水平方向上的惯性力能很大程度互相抵消。
+    再加上整个发动机扁平地放在引擎舱低位，重心很低，曲轴又可以顺着车身中轴线直接往后接变速箱。让对称的纵置布局或者四驱做起来都很顺手。
+    （这也是斯巴鲁和保时捷一直用着它的原因）。
+    至于缺点就是，对置的两侧气缸让贴近纵梁的气缸盖维护空间很少，更换火花塞之类的维护操作会比直列发动机费劲，之类的其它不一一赘述。
+  </p>
+  <p>
+    从1966年开始作为斯巴鲁核心动力的boxer，在它们的经典车型上，配合发动机受限于布局而采用的不等长排气歧管，让左右两侧的废气到达汇流处的时机错开，就产生了启动后发出的“咕噜咕噜”声浪。
+    同样是水平对置的保时捷Flat-6，用上对称等长歧管之后，均匀的线性排气就没有了那种节奏。
+  </p>
+  <p>
+    然后就是，查资料的时候又顺带刷到了另一种完全反过来的结构（发动机真奇妙！）——
+    拆掉气缸盖，让两个活塞头对头塞进同一个气缸，将顶面之间的空腔来当燃烧室的“对置活塞发动机”。二战时期的容克Jumo 205航空柴油机、20世纪50年代的Commer TS3卡车柴油机都是如此的结构，
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Opposite_piston_engine_anim.gif" alt="对置活塞发动机工作原理">
+    但它们的工作小巧思我希望放到下一篇文章里说。
+  </p>
+  
+</body>
+</html>
